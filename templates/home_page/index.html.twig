@@ -1,0 +1,158 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Welcome to Levée Tea{% endblock %}
+
+{% block body %}
+    <style>
+        body {
+            background: #F2F2F2;
+            color: #4A4A4A;
+            font-family: 'Source Sans Pro', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        /* Navigation bar */
+        nav {
+            background: #4A4A4A;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #9CAB90;
+        }
+        header {
+            background: #9CAB90;
+            padding: 4rem 2rem;
+            text-align: center;
+            color: #4A4A4A;
+        }
+        header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            margin: 0;
+        }
+        header p {
+            font-size: 1.3rem;
+            margin-top: 0.5rem;
+        }
+        .btn {
+            display: inline-block;
+            background: #6E8575;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background 0.3s ease;
+            margin-top: 1rem;
+        }
+        .btn:hover {
+            background: #4A4A4A;
+        }
+        main {
+            padding: 3rem 1.5rem;
+        }
+        section {
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+        section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        section p {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .product-card h3 {
+            margin-top: 0;
+        }
+        footer {
+            padding: 1rem;
+            background: #E3D9C9;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+    </style>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="{{ path('app_home_page') }}">Home</a>
+        <a href="{{ path('app_products') }}">Products</a>
+        <a href="#">About</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header>
+        <h1>Levée Tea</h1>
+        <p>Rise in every sip ☕</p>
+        <a href="{{ path('app_products') }}" class="btn">Shop Now</a>
+    </header>
+
+    <main>
+        <!-- About Section -->
+        <section>
+            <h2>Our Story</h2>
+            <p>
+                Levée Tea blends elegance with wellness, offering premium teas that enrich everyday moments.  
+                Inspired by the calming ritual of tea drinking, each sip encourages you to pause, refresh, and rise.  
+                We seamlessly combine tradition with modern sophistication, creating a refined and accessible tea experience.
+            </p>
+        </section>
+
+        <!-- Featured Products Section -->
+        <section>
+            <h2>Featured Products</h2>
+            <div class="products">
+                <div class="product-card">
+                    <h3>Green Serenity</h3>
+                    <p>A calming green tea that refreshes mind and body.</p>
+                    <span>₱350</span>
+                </div>
+                <div class="product-card">
+                    <h3>Black Classic</h3>
+                    <p>Strong and bold, perfect for your morning ritual.</p>
+                    <span>₱300</span>
+                </div>
+                <div class="product-card">
+                    <h3>Chamomile Bliss</h3>
+                    <p>Soothing herbal blend for relaxation and sweet dreams.</p>
+                    <span>₱280</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call-to-Action Section -->
+        <section>
+            <h2>Discover the Levée Experience</h2>
+            <p>Balance, relaxation, and connection in every cup.</p>
+            <a href="{{ path('app_products') }}" class="btn">Explore All Products</a>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        &copy; {{ "now"|date("Y") }} Levée Tea. All rights reserved.
+    </footer>
+{% endblock %}
