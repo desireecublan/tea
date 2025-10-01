@@ -1,0 +1,35 @@
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: desuri_root_password
+      MYSQL_DATABASE: test_tea_db
+      MYSQL_USER: desuri
+      MYSQL_PASSWORD: desuri_password
+    ports:
+      - "3308:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - test_tea_network
+  
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: desuri
+      PMA_PASSWORD: desuri_password
+    ports:
+      - "8080:80"
+    depends_on:
+     - mysql
+    networks:
+      - test_tea_network
+
+volumes:
+  mysql_data:
+
+networks:
+  test_tea_network:
